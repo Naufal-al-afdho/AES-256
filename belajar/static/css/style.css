@@ -1,0 +1,686 @@
+/* --- Definisi Warna (Variables) --- */
+:root {
+    /* Brand Colors */
+    --kominfo-blue-dark: #001185; /* Used for dark backgrounds, sidebar, main headings */
+    --kominfo-blue-medium: #3B82F6; /* Used for lighter backgrounds, main content area */
+    --kominfo-blue-button: #1A64D1; /* Primary blue for interactive elements */
+    --kominfo-blue-button-hover: #144e99; /* Darker blue for button hover state */
+
+    /* Neutral Colors */
+    --white: #FFFFFF;
+    --light-grey-bg: #f9f9f9; /* For file upload label background */
+    --border-light: #ddd; /* Light grey border */
+    --text-dark: #333; /* Default dark text */
+    --text-medium: #555; /* General medium grey text */
+    --text-light: #777; /* Light grey text */
+    --table-header-bg: #f8f8f8; /* Background for table headers */
+    --table-border: #eee; /* Table border color */
+
+    /* Feedback Colors */
+    --success-bg: #d4edda;
+    --success-text: #155724;
+    --success-border: #c3e6cb;
+
+    --error-bg: #f8d7da;
+    --error-text: #721c24;
+    --error-border: #f5c6cb;
+
+    --info-bg: #d1ecf1;
+    --info-text: #0c5460;
+    --info-border: #bee5eb;
+
+    /* Shadow Colors */
+    --shadow-light: rgba(0, 0, 0, 0.1); /* General light shadow */
+    --shadow-medium: rgba(0, 0, 0, 0.2); /* Medium shadow for prominent elements */
+}
+
+/* --- Global Styles --- */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark); /* Default text color */
+    overflow: hidden; /* Crucial for main screen transition effects */
+    height: 100vh;
+    display: flex; /* Makes body a flex container for dashboard layout */
+    flex-direction: column;
+    background-color: var(--kominfo-blue-dark); /* Sets body background */
+}
+
+/* Base styles for headings and paragraphs */
+h1, h2, h3 {
+    margin-top: 0;
+    color: var(--kominfo-blue-dark); /* Using more specific variable */
+}
+
+p {
+    margin-bottom: 1em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--kominfo-blue-button);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- Container for Login/Welcome Screens --- */
+.container {
+    width: 100vw;
+    height: 100vh;
+    position: absolute; /* Allows dashboard to be underneath */
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 10; /* Ensures login/welcome container is above dashboard */
+    transition: opacity 0.5s ease-out; /* Transition for hiding/showing container */
+}
+
+/* Common styles for "Screen" Sections (Welcome, Login) */
+.screen-section {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    transition: transform 0.8s ease-out; /* Used by login-section for slide effect */
+}
+
+/* Split Column Layout */
+.split-column {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 5%; /* Default padding for columns */
+}
+
+.split-left {
+    width: 50%;
+}
+
+.split-right {
+    width: 50%;
+}
+
+.illustration {
+    max-width: 100%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* Content Box Styling (Light Blue Box & White Login Box) */
+.content-box {
+    border-radius: 10px;
+    box-shadow: 0 4px 15px var(--shadow-medium);
+    padding: 40px 50px;
+    max-width: 100%;
+    box-sizing: border-box;
+    position: relative; /* Important for back button positioning */
+}
+
+/* --- Welcome Page (Screen 1) --- */
+.welcome-section {
+    background-color: var(--kominfo-blue-dark);
+    z-index: 2;
+    transform: translateY(0);
+}
+
+/* Left column of the welcome page */
+.split-left.welcome-split-left {
+    background-color: var(--kominfo-blue-dark); /* Ensure consistency */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 5%;
+}
+
+/* Light blue content box on welcome page */
+.welcome-content-box {
+    background-color: var(--kominfo-blue-medium); /* Using more specific variable */
+    box-shadow: 0 4px 15px var(--shadow-medium);
+    border-radius: 10px;
+    padding: 50px 60px;
+    width: 100%;
+    margin: 0;
+    transition: transform 0.8s ease-out;
+}
+
+.kominfo-logo-welcome {
+    width: 70px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.welcome-content-box h1 {
+    font-size: 2.5em;
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+    color: var(--white); /* Using more specific variable */
+}
+
+.welcome-content-box p {
+    font-size: 1.3em;
+    margin: 0 0 40px 0;
+    color: var(--white); /* Using more specific variable */
+}
+
+.login-button {
+    padding: 10px 50px;
+    font-size: 1.6em;
+    background-color: var(--white); /* Using more specific variable */
+    color: var(--kominfo-blue-button);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-button:hover {
+    background-color: #f0f0f0; /* Keeping a specific light grey for hover */
+    transform: translateY(-2px);
+}
+
+/* --- Login Page (Screen 2) --- */
+.login-section {
+    background-color:  var(--kominfo-blue-medium); /* Using more specific variable */
+    z-index: 3;
+    transform: translateY(-100%); /* Initially hidden above */
+}
+
+.split-left.login-split-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-content-box {
+    background-color: var(--white); /* Using more specific variable */
+    color: var(--text-dark); /* Using more specific variable */
+    text-align: center;
+    width: 90%;
+    padding: 40px 50px;
+    position: relative;
+}
+
+.kominfo-logo-login {
+    width: 70px;
+    height: auto;
+    margin-bottom: 25px;
+}
+
+.login-content-box h2 {
+    font-size: 2.5em;
+    color: var(--text-dark); /* Using more specific variable */
+    margin-bottom: 35px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 1.1em;
+    color: var(--text-medium); /* Using more specific variable */
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Apply common styles for all text/password inputs */
+.input-group input[type="text"],
+.input-group input[type="password"],
+.input-group input:not([type="file"]) { /* This now covers all non-file inputs */
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions for focus */
+}
+
+.input-group input[type="text"]:focus,
+.input-group input[type="password"]:focus,
+.input-group input:not([type="file"]):focus {
+    outline: none;
+    border-color: var(--kominfo-blue-button);
+    box-shadow: 0 0 8px rgba(26, 100, 209, 0.3);
+}
+
+/* Special styling for file input to make it look like a button */
+.input-group input[type="file"] {
+    display: none; /* Hide default file input */
+}
+
+.input-group .file-upload-label {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+    cursor: pointer;
+    background-color: var(--light-grey-bg);
+    color: var(--text-light); /* Using more specific variable */
+    text-align: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    overflow: hidden; /* Ensure text overflow is handled */
+    white-space: nowrap; /* Prevent text wrapping */
+    text-overflow: ellipsis; /* Add ellipsis for overflowed text */
+    position: relative; /* For pseudo-elements */
+}
+
+.input-group .file-upload-label:hover {
+    background-color: #eee; /* Keeping a specific light grey for hover */
+    border-color: var(--kominfo-blue-button);
+}
+
+/* Default state: "Pilih File" */
+.input-group .file-upload-label::before {
+    content: 'Pilih File';
+    font-weight: bold;
+    color: var(--kominfo-blue-button);
+}
+
+/* State when file is selected: "File Terpilih: [filename]" */
+/* The actual file name is handled by JavaScript directly modifying textContent and data-after attribute */
+.input-group .file-upload-label.has-file::before {
+    content: 'File Terpilih: '; /* This is a prefix. The actual filename is added by JS. */
+    font-weight: normal; /* Make this text normal weight */
+    color: var(--text-dark);
+}
+
+/* Style for the actual filename, if you want to explicitly style it */
+.input-group .file-upload-label.has-file {
+    color: var(--text-dark); /* Ensure the file name itself is visible */
+}
+
+
+.submit-button {
+    width: 100%;
+    padding: 18px;
+    background-color: var(--kominfo-blue-button);
+    color: var(--white); /* Using more specific variable */
+    border: none;
+    border-radius: 8px;
+    font-size: 1.3em;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    position: relative; /* For loading spinner */
+    overflow: hidden; /* Hide spinner overflow */
+}
+
+.submit-button:hover:not(:disabled) { /* Hover effect only when not disabled */
+    background-color: var(--kominfo-blue-button-hover);
+    transform: translateY(-2px);
+}
+
+/* Styling for buttons when loading */
+.submit-button:disabled {
+    background-color: var(--kominfo-blue-button-hover); /* Slightly darker blue or a different color */
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.submit-button.button-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px; /* Slightly larger spinner */
+    height: 20px;
+    margin-top: -10px; /* Adjust margin for center */
+    margin-left: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.3); /* Lighter border for spinner */
+    border-top: 3px solid var(--white); /* White top border for spinner */
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite; /* Faster spin */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Back Button --- */
+.back-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    color: var(--kominfo-blue-button);
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.back-button:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* --- Animation Classes (Added by JavaScript) --- */
+.login-section.show-down {
+    transform: translateY(0);
+}
+
+.welcome-content-box.slide-down-content {
+    transform: translateY(200vh); /* Moves content box off-screen downwards */
+}
+
+.fade-out {
+    opacity: 0;
+    pointer-events: none; /* Disable interaction during fade out */
+    transition: opacity 0.3s ease-out;
+}
+
+.fade-in {
+    opacity: 1;
+    transition: opacity 0.5s ease-in; /* Only opacity for main-content */
+}
+
+
+/* --- Dashboard Layout --- */
+.dashboard-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--kominfo-blue-medium); /* Main dashboard background */
+    position: absolute; /* Allows it to be positioned under/over login container */
+    top: 0;
+    left: 0;
+    z-index: 5; /* Below login container */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: var(--kominfo-blue-dark);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: 2px 0 10px var(--shadow-medium);
+    z-index: 100;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px 30px 20px;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.kominfo-logo-sidebar {
+    width: 40px;
+    height: auto;
+}
+
+.sidebar-header p {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 10px;
+}
+
+.sidebar-nav .nav-button { /* Renamed from .nav-item for clarity with JS */
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 1.1em;
+    border-radius: 8px;
+    margin: 0 15px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar-nav .nav-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px); /* Slide effect on hover */
+}
+
+.sidebar-nav .nav-button.active {
+    background-color: var(--white); /* Using more specific variable */
+    color: var(--kominfo-blue-dark); /* Using more specific variable */
+    font-weight: bold;
+    box-shadow: 0 2px 5px var(--shadow-light);
+    transform: translateX(0); /* No slide if active */
+}
+
+.sidebar-footer {
+    margin-top: auto; /* Pushes footer to the bottom */
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-footer .nav-button { /* Renamed from .nav-item */
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 1.1em;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    text-align: center;
+}
+
+.sidebar-footer .nav-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px); /* Lift effect on hover */
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1; /* Takes up remaining space */
+    padding: 30px;
+    overflow-y: auto; /* Enables scrolling if content overflows */
+    background-color: var(--kominfo-blue-medium); /* Using more specific variable */
+    transition: opacity 0.5s ease-in; /* Smooth transition when content changes */
+}
+
+/* --- Dashboard Page Content (Loaded dynamically) --- */
+.page-content {
+    /* Base styles for all dynamically loaded content */
+    opacity: 0; /* Start with opacity 0 for fade-in animation */
+    transform: translateY(20px); /* Start slightly below for slide-up animation */
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.page-content.active { /* This class is applied by JS when content is loaded */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Admin Greeting Card */
+.card-admin-greeting {
+    background-color: var(--white); /* Using more specific variable */
+    border-radius: 10px;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px var(--shadow-light);
+}
+
+.admin-icon img {
+    width: 60px;
+    height: auto;
+}
+
+.admin-text {
+    flex-grow: 1;
+}
+
+.admin-text h2 {
+    font-size: 2em;
+    color: var(--kominfo-blue-dark); /* Using more specific variable */
+    margin: 0 0 10px 0;
+}
+
+.admin-text p {
+    font-size: 1em;
+    color: var(--text-medium); /* Using more specific variable */
+    margin: 0;
+    line-height: 1.6;
+}
+
+.admin-illustration img {
+    max-width: 250px;
+    height: auto;
+}
+
+/* Info Cards Container (Grid Layout) */
+.info-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.info-card {
+    background-color: var(--white); /* Using more specific variable */
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 10px var(--shadow-light);
+}
+
+.info-card h3 {
+    color: var(--kominfo-blue-dark); /* Using more specific variable */
+    font-size: 1.3em;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: var(--text-medium); /* Using more specific variable */
+    font-size: 0.95em;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* --- Form Specific Styles (Encrypt/Decrypt) --- */
+.form-section {
+    background-color: var(--white); /* Using more specific variable */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px var(--shadow-light);
+    padding: 30px;
+    margin-top: 25px;
+}
+
+.form-section h2 {
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    color: var(--kominfo-blue-dark); /* Using more specific variable */
+    text-align: center;
+}
+
+.form-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-section .input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+    background-color: var(--white); /* Using more specific variable */
+    appearance: none; /* Remove default arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    /* Custom arrow using SVG, using kominfo-blue-button for color */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231A64D1'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-section .input-group select:focus {
+    outline: none;
+    border-color: var(--kominfo-blue-button);
+    box-shadow: 0 0 8px rgba(26, 100, 209, 0.3);
+}
+
+.form-section .submit-button {
+    margin-top: 15px;
+}
+
+---
+## Message Boxes (Notifikasi)
+---
+```css
+.message-box { /* <-- PERBAIKAN PENTING: Menambahkan titik (.) di depan "message-box" */
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    display: none; /* Default tersembunyi, diaktifkan oleh JS */
+    opacity: 0;
+    transform: translateY(-10px); /* Mulai sedikit di atas untuk efek slide-down */
+    /* Menambahkan 'max-height' ke transisi untuk efek slide yang lebih halus */
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out, max-height 0.4s ease-out;
+    word-break: break-word; /* Mencegah kata panjang meluap */
+    max-height: 0; /* Mulai dengan tinggi 0 untuk efek slide-down */
+    overflow: hidden; /* Penting untuk menyembunyikan konten saat max-height 0 */
+}
+
+.message-box.success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-border);
+}
+
+.message-box.error {
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid var(--error-border);
+}
+
+.message-box.info {
+    background-color: var(--info-bg);
+    color: var(--info-text);
+    border: 1px solid var(--info-border);
+}
+
+/* Kelas ini ditambahkan oleh JavaScript ketika menampilkan pesan */
+.message-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 150px; /* Nilai yang cukup besar untuk menampung pesan, sesuaikan jika perlu */
+    /* Pastikan 'display: block;' tidak ditimpa oleh aturan lain jika ada */
+    display: block; /* Memastikan elemen terlihat */
+}

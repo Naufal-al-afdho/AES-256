@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Data Security</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="{{ url_for('static', filename='images/kominfo_logo.png') }}" alt="Kominfo Logo" class="kominfo-logo-sidebar">
+                <p>Data Security</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-item" data-page="dashboard_home_content"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#" class="nav-item" data-page="encrypt_content"><i class="fas fa-lock"></i> Enkripsi</a></li>
+                    <li><a href="#" class="nav-item" data-page="history_content"><i class="fas fa-history"></i> Riwayat</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="logout-button"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section id="main-dashboard-content" class="dashboard-section">
+                </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainContentArea = document.getElementById('main-dashboard-content');
+            const navLinks = document.querySelectorAll('.sidebar-nav .nav-item');
+            const logoutButton = document.getElementById('logout-button');
+
+            // Fungsi untuk memuat konten dinamis ke main-dashboard-content
+            function loadContent(page) {
+                mainContentArea.innerHTML = '<div class="loading-spinner">Memuat...</div>'; // Loading indicator
+
+                fetch(`/${page}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            if (response.status === 401) {
+                                // Jika tidak terotorisasi, redirect ke halaman login
+                                alert('Sesi Anda telah berakhir. Silakan login kembali.');
+                                window.location.href = '{{ url_for("index") }}';
+                                return;
+                            }
+                            throw new Error('Network response was not ok ' + response.statusText);
+                        }
+                        return response.text();
+                    })
+                    .then(html => {
+                        mainContentArea.innerHTML = html;
+                        // Inisialisasi form enkripsi/dekripsi setelah konten dimuat
+                        if (page === 'encrypt_content') {
+                            initializeEncryptDecryptForms();
+                        } else if (page === 'history_content') {
+                            loadHistoryData();
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading content:', error);
+                        mainContentArea.innerHTML = '<p style="color: red;">Gagal memuat konten. Silakan coba lagi.</p>';
+                    });
+            }
+
+            // Event listener untuk navigasi sidebar
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageToLoad = this.dataset.page;
+                    if (pageToLoad) {
+                        loadContent(pageToLoad);
+                    }
+                    // Menandai link yang aktif
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Event listener untuk tombol logout
+            logoutButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                fetch('{{ url_for("logout_action") }}')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.href = data.redirect_url;
+                        } else {
+                            alert('Gagal logout.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error during logout:', error);
+                        alert('Terjadi kesalahan saat mencoba logout.');
+                    });
+            });
+
+            // Muat konten dashboard home secara default saat masuk dashboard
+            // Ini akan mensimulasikan klik pada link "Dashboard"
+            const dashboardHomeLink = document.querySelector('.sidebar-nav a[data-page="dashboard_home_content"]');
+            if (dashboardHomeLink) {
+                dashboardHomeLink.click();
+            } else {
+                // Fallback jika elemen tidak ditemukan (jarang terjadi)
+                loadContent('dashboard_home_content');
+            }
+        });
+
+        // =========================================================
+        // FUNGSI UNTUK MENGINISIALISASI FORM ENKRIPSI DAN DEKRIPSI
+        // =========================================================
+        function initializeEncryptDecryptForms() {
+            const encryptForm = document.getElementById('encryptForm');
+            const decryptForm = document.getElementById('decryptForm');
+            const encryptMessage = document.getElementById('encryptMessage'); // Untuk pesan sukses/error enkripsi
+            const decryptMessage = document.getElementById('decryptMessage'); // Untuk pesan sukses/error dekripsi
+
+            // Inisialisasi form enkripsi
+            if (encryptForm) {
+                encryptForm.addEventListener('submit', function(event) {
+                    event.preventDefault(); // Mencegah form submission default
+                    encryptMessage.innerHTML = ''; // Bersihkan pesan sebelumnya (gunakan innerHTML)
+                    const formData = new FormData(this); // Mengambil data form, termasuk file
+
+                    // Kirim data ke API enkripsi
+                    fetch('/api/encrypt', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            encryptMessage.style.color = 'green';
+                            encryptForm.reset(); // Reset form setelah sukses
+                            
+                            // Buat link download
+                            const downloadLink = document.createElement('a');
+                            downloadLink.href = data.download_url; // URL unduhan dari Flask
+                            downloadLink.textContent = 'Klik di sini untuk mengunduh file';
+                            downloadLink.download = data.download_url.split('/').pop(); // Nama file untuk unduhan
+                            
+                            // Tambahkan gaya agar link lebih menonjol
+                            downloadLink.style.fontWeight = 'bold';
+                            downloadLink.style.textDecoration = 'underline';
+                            downloadLink.style.color = 'blue';
+                            downloadLink.style.cursor = 'pointer';
+
+                            // Masukkan pesan dan link ke dalam elemen pesan
+                            encryptMessage.appendChild(document.createTextNode('File berhasil dienkripsi! '));
+                            encryptMessage.appendChild(downloadLink);
+                        } else {
+                            encryptMessage.style.color = 'red';
+                            encryptMessage.textContent = data.message; // Tampilkan pesan error
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        encryptMessage.style.color = 'red';
+                        encryptMessage.textContent = 'Terjadi kesalahan saat enkripsi.';
+                    });
+                });
+            }
+
+            // Inisialisasi form dekripsi
+            if (decryptForm) {
+                decryptForm.addEventListener('submit', function(event) {
+                    event.preventDefault(); // Mencegah form submission default
+                    decryptMessage.innerHTML = ''; // Bersihkan pesan sebelumnya (gunakan innerHTML)
+                    const formData = new FormData(this); // Mengambil data form, termasuk file
+
+                    // Kirim data ke API dekripsi
+                    fetch('/api/decrypt', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            decryptMessage.style.color = 'green';
+                            decryptForm.reset(); // Reset form setelah sukses
+                            
+                            // Buat link download
+                            const downloadLink = document.createElement('a');
+                            downloadLink.href = data.download_url; // URL unduhan dari Flask
+                            downloadLink.textContent = 'Klik di sini untuk mengunduh file';
+                            downloadLink.download = data.download_url.split('/').pop(); // Nama file untuk unduhan
+                            
+                            // Tambahkan gaya agar link lebih menonjol
+                            downloadLink.style.fontWeight = 'bold';
+                            downloadLink.style.textDecoration = 'underline';
+                            downloadLink.style.color = 'blue';
+                            downloadLink.style.cursor = 'pointer';
+
+                            // Masukkan pesan dan link ke dalam elemen pesan
+                            decryptMessage.appendChild(document.createTextNode('File berhasil didekripsi! '));
+                            decryptMessage.appendChild(downloadLink);
+                        } else {
+                            decryptMessage.style.color = 'red';
+                            decryptMessage.textContent = data.message; // Tampilkan pesan error
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        decryptMessage.style.color = 'red';
+                        decryptMessage.textContent = 'Terjadi kesalahan saat dekripsi.';
+                    });
+                });
+            }
+        }
+
+        // =========================================================
+        // FUNGSI UNTUK MEMUAT DATA RIWAYAT
+        // =========================================================
+        function loadHistoryData() {
+            const historyTableBody = document.getElementById('history-table-body');
+            if (!historyTableBody) return; // Keluar jika elemen tidak ditemukan
+
+            historyTableBody.innerHTML = '<tr><td colspan="5">Memuat riwayat...</td></tr>'; // Tampilkan pesan loading
+
+            fetch('/api/history')
+                .then(response => {
+                    if (!response.ok) {
+                        if (response.status === 401) {
+                            // Jika tidak terotorisasi, redirect ke halaman login
+                            alert('Sesi Anda telah berakhir. Silakan login kembali.');
+                            window.location.href = '{{ url_for("index") }}';
+                            return;
+                        }
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success && data.history) {
+                        historyTableBody.innerHTML = ''; // Bersihkan pesan loading
+                        if (data.history.length === 0) {
+                            historyTableBody.innerHTML = '<tr><td colspan="5">Belum ada riwayat aktivitas.</td></tr>';
+                            return;
+                        }
+                        // Isi tabel dengan data riwayat
+                        data.history.forEach(item => {
+                            const row = historyTableBody.insertRow();
+                            row.insertCell().textContent = item.tanggal;
+                            row.insertCell().textContent = item.tipe;
+                            row.insertCell().textContent = item.nama_file;
+                            row.insertCell().textContent = item.password_used; // Tetap ****
+                            
+                            // Kolom Status dengan atau tanpa link unduhan
+                            const statusCell = row.insertCell();
+                            statusCell.textContent = item.status;
+                            if (item.status === 'Berhasil' && item.output_file) {
+                                const downloadLink = document.createElement('a');
+                                // Perhatikan cara membuat URL Flask di JavaScript:
+                                // Gunakan base URL kemudian konkatenasi dengan nama file.
+                                downloadLink.href = '{{ url_for("download_file", filename="") }}' + item.output_file;
+                                downloadLink.textContent = ' (Unduh)'; // Teks untuk link di riwayat
+                                downloadLink.download = item.output_file; // Untuk nama file saat diunduh
+                                downloadLink.style.marginLeft = '5px'; // Spasi sedikit
+                                downloadLink.style.color = 'blue'; // Warna link
+                                downloadLink.style.textDecoration = 'underline'; // Garis bawah
+                                statusCell.appendChild(downloadLink); // Tambahkan link ke dalam cell status
+                            }
+                        });
+                    } else {
+                        historyTableBody.innerHTML = '<tr><td colspan="5" style="color: red;">Gagal memuat riwayat.</td></tr>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading history:', error);
+                    historyTableBody.innerHTML = '<tr><td colspan="5" style="color: red;">Terjadi kesalahan saat memuat riwayat.</td></tr>';
+                });
+        }
+    </script>
+</body>
+</html>

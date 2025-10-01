@@ -1,0 +1,65 @@
+<div class="page-content active" id="encryptDecryptContent">
+    <h2 style="color: white; text-align: center; margin-bottom: 30px;">Halaman Enkripsi Data</h2>
+    <div class="form-container encrypt-decrypt-section">
+        <div class="form-card">
+            <h3>Enkripsi File Baru</h3>
+            <form id="encryptForm" enctype="multipart/form-data">
+                <div class="input-group">
+                    <label for="encryptAlgorithm">Algoritma</label>
+                    <select id="encryptAlgorithm" name="algorithm">
+                        <option value="AES 256 CBC">AES 256 CBC</option>
+                        <option value="3DES CBC">3DES CBC</option>
+                        <option value="ChaCha20-Poly1305">ChaCha20-Poly1305</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="encryptFile">Pilih File</label>
+                    <input type="file" id="encryptFile" name="file" required>
+                </div>
+                <div class="input-group" id="encryptPasswordGroup">
+                    <label for="encryptPassword">Masukkan Kata Sandi Enkripsi (Opsional)</label>
+                    <input type="password" id="encryptPassword" name="password" placeholder="Kosongkan untuk tanpa kata sandi">
+                </div>
+                <button type="submit" class="submit-button">Enkripsi</button>
+                
+                <div id="encryptMessage" class="message-box"></div>
+                <div id="encryptDownloadLink" class="download-link">
+                   
+                </div>
+            </form>
+        </div>
+
+        <div class="form-card">
+            <h3>Deskripsi File</h3>
+            <form id="decryptForm" enctype="multipart/form-data">
+                <div class="input-group">
+                    <label for="decryptAlgorithm">Algoritma</label>
+                    <select id="decryptAlgorithm" name="algorithm">
+                        <option value="AES 256 CBC">AES 256 CBC</option>
+                        <option value="3DES CBC">3DES CBC</option>
+                        <option value="ChaCha20-Poly1305">ChaCha20-Poly1305</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="decryptFile">Pilih File</label>
+                    <input type="file" id="decryptFile" name="file" required>
+                </div>
+                <div class="input-group">
+                    <label for="decryptPassword">Masukkan Kata Sandi Dekripsi (Opsional)</label>
+                    <input type="password" id="decryptPassword" name="password" placeholder="Kosongkan jika dienkripsi tanpa kata sandi">
+                </div>
+                <button type="submit" class="submit-button">Dekripsi</button>
+                
+                <div id="decryptMessage" class="message-box"></div>
+                <div id="decryptDownloadLink" class="download-link">
+               
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="info-card" style="margin-top: 30px;">
+        <h3>Status Enkripsi Terbaru</h3>
+        <p>Belum ada proses enkripsi atau dekripsi yang dilakukan.</p>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+[
+    {
+        "tanggal": "2025-07-24 22:14:23",
+        "tipe": "Enkripsi AES 256 CBC",
+        "nama_file": "kuis.docx",
+        "password_used": "222",
+        "status": "Berhasil",
+        "output_file": "kuis.docx.enc"
+    },
+    {
+        "tanggal": "2025-07-24 22:14:40",
+        "tipe": "Dekripsi AES 256 CBC",
+        "nama_file": "kuis.docx.enc",
+        "password_used": "222",
+        "status": "Berhasil",
+        "output_file": "kuis_decrypted.docx"
+    }
+]

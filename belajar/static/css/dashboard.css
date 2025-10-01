@@ -1,0 +1,512 @@
+/* static/css/dashboard.css */
+
+/* Variabel Warna */
+:root {
+    --kominfo-blue-dark-bg: #001185; /* Biru Tua untuk latar belakang umum halaman 1 (kanan) & sidebar */
+    --kominfo-blue-light-bg: #3B82F6; /* Biru Muda untuk kolom kiri halaman 1 & background halaman 2 */
+    --kominfo-button-blue: #1A64D1; /* Biru untuk tombol dan fokus input */
+    --kominfo-text-dark: #001185; /* Warna teks biru tua untuk dashboard */
+    --kominfo-text-light: #555;
+    --card-background: #FFFFFF;
+    --active-nav-background: #FFFFFF;
+    --active-nav-text: #001185;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--kominfo-blue-light-bg);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: var(--kominfo-blue-dark-bg);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px 30px 20px;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.kominfo-logo-sidebar {
+    width: 40px;
+    height: auto;
+}
+
+.sidebar-header p {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 10px;
+}
+
+.sidebar-nav .nav-item {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 1.1em;
+    border-radius: 8px;
+    margin: 0 15px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar-nav .nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.sidebar-nav .nav-item.active {
+    background-color: var(--active-nav-background);
+    color: var(--active-nav-text);
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transform: translateX(0);
+}
+
+.sidebar-nav .nav-item i {
+    margin-right: 10px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-footer .nav-item {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 1.1em;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    text-align: center;
+}
+
+.sidebar-footer .nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+/* Main Content Area Dashboard */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    overflow-y: auto;
+    background-color: var(--kominfo-blue-light-bg);
+}
+
+.page-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.page-content.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card Admin Greeting (Gambar 3) - Tetap ada untuk halaman Dashboard Home */
+.card-admin-greeting {
+    background-color: var(--card-background);
+    border-radius: 10px;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.admin-icon img {
+    width: 60px;
+    height: auto;
+}
+
+.admin-text {
+    flex-grow: 1;
+}
+
+.admin-text h2 {
+    font-size: 2em;
+    color: var(--kominfo-text-dark);
+    margin: 0 0 10px 0;
+}
+
+.admin-text p {
+    font-size: 1em;
+    color: var(--kominfo-text-light);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.admin-illustration img {
+    max-width: 250px;
+    height: auto;
+}
+
+/* Info Cards Container (Grid untuk Gambar 3) */
+.info-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.info-card {
+    background-color: var(--card-background);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-card h3 {
+    color: var(--kominfo-text-dark);
+    font-size: 1.3em;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: var(--kominfo-text-light);
+    font-size: 0.95em;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* --- Encrypt/Decrypt Section Styles (Gambar 4) --- */
+/* Wrapper untuk form enkripsi dan dekripsi */
+.form-container.encrypt-decrypt-section {
+    display: grid;
+    grid-template-columns: 1fr; /* Default ke satu kolom untuk mobile */
+    gap: 50px; /* Jarak antar kolom */
+    margin-top: 20px;
+    margin-bottom: 30px; /* Jarak ke "Status Enkripsi Terbaru" */
+}
+
+@media (min-width: 768px) { /* Untuk layar yang lebih lebar dari 768px */
+    .form-container.encrypt-decrypt-section {
+        grid-template-columns: 1fr 1fr; /* Dua kolom di layar lebar */
+    }
+}
+
+.encrypt-decrypt-section .form-card {
+    background-color: var(--card-background); /* Latar belakang putih */
+    padding: 30px; /* Padding lebih besar untuk tampilan bersih */
+    border-radius: 15px; /* Sudut lebih melengkung */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15); /* Bayangan lebih jelas */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Pusatkan konten form */
+}
+
+.encrypt-decrypt-section .form-card h3 {
+    text-align: center;
+    color: var(--kominfo-button-blue);
+    margin-top: 0;
+    margin-bottom: 30px; /* Jarak yang cukup dari judul ke form */
+    font-size: 1.8em; /* Ukuran font judul kartu */
+    font-weight: 700;
+}
+
+/* Gaya Input Group untuk form di Encrypt/Decrypt */
+.encrypt-decrypt-section .input-group {
+    width: 100%; /* Ambil lebar penuh kartu */
+    margin-bottom: 25px; /* Jarak antar grup input */
+    text-align: left;
+}
+
+.encrypt-decrypt-section .input-group label {
+    display: block;
+    font-size: 1.1em; /* Ukuran font label lebih besar */
+    color: #333;
+    margin-bottom: 10px; /* Jarak antara label dan input */
+    font-weight: 600; /* Lebih tebal */
+}
+
+.encrypt-decrypt-section .input-group input[type="file"],
+.encrypt-decrypt-section .input-group input[type="password"],
+.encrypt-decrypt-section .input-group select {
+    width: 100%;
+    padding: 14px 18px; /* Padding lebih besar */
+    border: 2px solid #ddd; /* Border lebih tebal */
+    border-radius: 10px; /* Sudut input lebih melengkung */
+    font-size: 1.1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fcfcfc; /* Sedikit off-white background */
+    color: #333;
+    appearance: none; /* Hapus gaya default browser untuk select */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* Gaya khusus untuk dropdown select */
+.encrypt-decrypt-section .input-group select {
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13%205.7L146.2%20202.7%2018.8%2075.1a17.6%2017.6%200%200%200-25.2%2024.9l130.1%20128.9a17.6%2017.6%200%200%200%2025.2%200l130.1-128.9a17.6%2017.6%200%200%200%200-24.9z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px; /* Ukuran ikon panah */
+    padding-right: 40px; /* Beri ruang untuk ikon panah */
+}
+
+.encrypt-decrypt-section .input-group input[type="file"] {
+    cursor: pointer; /* Indikator bahwa ini bisa diklik */
+    background-color: #fff; /* Pastikan background putih */
+    display: flex;
+    align-items: center;
+}
+
+.encrypt-decrypt-section .input-group input[type="file"]::-webkit-file-upload-button {
+    background-color: #f0f0f0; /* Warna abu-abu terang untuk tombol browse */
+    color: #555;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.encrypt-decrypt-section .input-group input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+
+.encrypt-decrypt-section .input-group input:focus,
+.encrypt-decrypt-section .input-group select:focus {
+    outline: none;
+    border-color: var(--kominfo-button-blue);
+    box-shadow: 0 0 0 3px rgba(26, 100, 209, 0.2); /* Ring fokus yang lembut */
+}
+
+.encrypt-decrypt-section .submit-button {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--kominfo-button-blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.3em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px; /* Jarak dari input terakhir ke tombol */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.encrypt-decrypt-section .submit-button:hover {
+    background-color: #144e99;
+    transform: translateY(-2px); /* Sedikit efek angkat saat hover */
+}
+
+/* Status Enkripsi Terbaru */
+.info-card[style*="margin-top: 30px;"] { /* Menargetkan info-card di bagian bawah */
+    text-align: center;
+    padding: 25px;
+    background-color: var(--card-background);
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-card[style*="margin-top: 30px;"] h3 {
+    color: var(--kominfo-text-dark);
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.info-card[style*="margin-top: 30px;"] p {
+    color: var(--kominfo-text-light);
+    font-size: 1em;
+}
+
+/* --- History Section Styles (Gambar 5) --- */
+#history-table-container {
+    overflow-x: auto;
+}
+
+#history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#history-table th,
+#history-table td {
+    border: 1px solid #e0e0e0;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+#history-table th {
+    background-color: #f0f4f8;
+    font-weight: bold;
+    color: var(--kominfo-text-dark);
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+#history-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#history-table tbody tr:hover {
+    background-color: #eaf6ff;
+}
+
+#history-table-body td {
+    color: var(--kominfo-text-light);
+    font-size: 0.9em;
+}
+
+/* --- Responsivitas Umum Dashboard --- */
+@media (max-width: 992px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+    .sidebar-header {
+        padding: 0;
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+    .sidebar-nav ul {
+        display: flex;
+        justify-content: center;
+        flex-grow: 1;
+    }
+    .sidebar-nav li {
+        margin: 0 5px;
+    }
+    .sidebar-nav .nav-item {
+        margin: 0;
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+    .sidebar-footer {
+        margin-top: 0;
+        padding: 0;
+    }
+    .sidebar-footer .nav-item {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+    .main-content {
+        padding: 20px;
+    }
+    .card-admin-greeting {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 20px;
+    }
+    .admin-illustration img {
+        max-width: 180px;
+    }
+    .admin-icon {
+        margin-bottom: 10px;
+    }
+    .admin-text h2 {
+        font-size: 1.5em;
+    }
+    .admin-text p {
+        font-size: 0.9em;
+    }
+    .info-cards-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .sidebar-header {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .sidebar-nav ul {
+        width: 100%;
+        justify-content: space-around;
+        margin-bottom: 10px;
+    }
+    .sidebar-footer {
+        width: 100%;
+    }
+
+    .form-container.encrypt-decrypt-section {
+        grid-template-columns: 1fr; /* Pastikan satu kolom di layar sangat kecil */
+        gap: 20px;
+    }
+    .encrypt-decrypt-section .form-card {
+        padding: 20px;
+    }
+    .encrypt-decrypt-section .form-card h3 {
+        font-size: 1.5em;
+        margin-bottom: 20px;
+    }
+    .encrypt-decrypt-section .input-group label {
+        font-size: 1em;
+    }
+    .encrypt-decrypt-section .input-group input,
+    .encrypt-decrypt-section .input-group select {
+        padding: 12px 15px;
+        font-size: 1em;
+    }
+    .encrypt-decrypt-section .submit-button {
+        padding: 14px;
+        font-size: 1.1em;
+    }
+
+    #history-table th,
+    #history-table td {
+        padding: 8px 10px;
+        font-size: 0.8em;
+    }
+}

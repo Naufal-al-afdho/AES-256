@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOMINFO Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+
+    <div class="container">
+        <div class="screen-section welcome-section" id="welcomeSection">
+            <div class="split-column split-left welcome-split-left">
+                <div class="content-box welcome-content-box" id="welcomeContentBox">
+                    <img src="{{ url_for('static', filename='images/kominfo_logo.png') }}" alt="KOMINFO Logo" class="kominfo-logo-welcome animate__animated animate__fadeInDown">
+                    <h1 class="animate__animated animate__fadeInLeft">SELAMAT DATANG DI<br>KEMANAN DATA<br>DINAS KOMINFO METRO</h1>
+                    <p class="animate__animated animate__fadeInRight">DATA AMAN, INTEGRITAS TERJAGA</p>
+                    <button class="login-button animate__animated animate__bounceInUp" id="showLoginButton">LOGIN</button>
+                </div>
+            </div>
+            <div class="split-column split-right welcome-split-right">
+                <img src="{{ url_for('static', filename='images/welcome_illustration.png') }}" alt="Welcome Illustration" class="illustration animate__animated animate__zoomIn">
+            </div>
+        </div>
+
+        <div class="screen-section login-section" id="loginSection">
+            <div class="split-column split-left login-split-left">
+                <div class="content-box login-content-box">
+                    <button id="backButton" class="back-button animate__animated animate__fadeInLeft">
+                        &larr; Kembali
+                    </button>
+                    <img src="{{ url_for('static', filename='images/kominfo_logo.png') }}" alt="KOMINFO Logo" class="kominfo-logo-login animate__animated animate__fadeInDown">
+                    <h2 class="animate__animated animate__fadeIn">LOGIN</h2>
+                    <form id="loginForm"> <div class="input-group animate__animated animate__fadeInUp animate__delay-0-2s">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username" placeholder="Masukkan username Anda" required>
+                        </div>
+                        <div class="input-group animate__animated animate__fadeInUp animate__delay-0-4s">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Masukkan password Anda" required>
+                        </div>
+                        <button type="submit" class="submit-button animate__animated animate__bounceInUp animate__delay-0-6s">Login</button>
+                        <p id="loginMessage" style="color: red; margin-top: 15px;"></p> </form>
+                </div>
+            </div>
+            <div class="split-column split-right login-split-right">
+                <img src="{{ url_for('static', filename='images/login_illustration.png') }}" alt="Login Illustration" class="illustration animate__animated animate__zoomIn">
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

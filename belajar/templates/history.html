@@ -1,0 +1,196 @@
+<div class="page-content active" id="historyContent">
+    <h2 style="color: White; text-align: center; margin-bottom: 30px;">Riwayat Aktivitas</h2>
+    <div class="info-card">
+        <h3>Tabel Riwayat</h3>
+        <div id="history-table-container">
+            <table class="table table-hover" id="history-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Tipe</th>
+                        <th>Nama File</th>
+                        <th>Password</th>
+                        <th>Status</th>
+                        </tr>
+                </thead>
+                <tbody id="history-table-body">
+                    <tr><td colspan="5" style="text-align: center;">Memuat riwayat...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        fetchHistory();
+    });
+
+    function fetchHistory() {
+        fetch('/api/history')
+            .then(response => response.json())
+            .then(data => {
+                const historyTableBody = document.getElementById('history-table-body');
+                historyTableBody.innerHTML = '';
+
+                if (data.success && data.history.length > 0) {
+                    data.history.forEach((entry, index) => {
+                        const row = historyTableBody.insertRow();
+                        row.insertCell(0).textContent = entry.tanggal;
+                        row.insertCell(1).textContent = entry.tipe;
+                        row.insertCell(2).textContent = entry.nama_file;
+                        
+                        const passwordCell = row.insertCell(3);
+                        const passwordSpan = document.createElement('span');
+                        passwordSpan.textContent = '***';
+                        passwordSpan.classList.add('password-hidden');
+                        passwordCell.appendChild(passwordSpan);
+
+                        const statusCell = row.insertCell(4);
+                        statusCell.textContent = entry.status;
+
+                        // Tombol Unduh dan Hapus sekarang berada di kolom Status atau bisa dihapus sama sekali
+                        // Untuk contoh ini, saya akan menghapus tombol Hapus dan Unduh karena kolom "Output" sudah dihapus.
+                        // Jika Anda ingin menempatkan tombol Unduh/Hapus di kolom lain, Anda perlu menyesuaikan logikanya di sini.
+                        
+                        // if (entry.output_file && entry.status.includes('Berhasil')) {
+                        //     const downloadLink = document.createElement('a');
+                        //     downloadLink.href = `/download/${entry.output_file}`;
+                        //     downloadLink.textContent = 'Unduh';
+                        //     downloadLink.classList.add('btn', 'btn-sm', 'btn-primary', 'me-2');
+                        //     downloadLink.setAttribute('target', '_blank');
+                        //     statusCell.appendChild(downloadLink); // Menambahkan ke kolom status sebagai contoh
+                        // }
+
+                        // const deleteButton = document.createElement('button');
+                        // deleteButton.textContent = 'Hapus';
+                        // deleteButton.classList.add('btn', 'btn-sm', 'btn-danger');
+                        // deleteButton.onclick = function() {
+                        //     if (confirm('Apakah Anda yakin ingin menghapus riwayat ini?')) {
+                        //         deleteHistoryEntry(index);
+                        //     }
+                        // };
+                        // statusCell.appendChild(deleteButton); // Menambahkan ke kolom status sebagai contoh
+                    });
+                } else {
+                    const row = historyTableBody.insertRow();
+                    const cell = row.insertCell(0);
+                    cell.colSpan = 5; // Ubah colspan menjadi 5 karena ada 5 kolom tersisa
+                    cell.textContent = 'Tidak ada riwayat aktivitas.';
+                    cell.classList.add('text-center', 'text-muted');
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching history:', error);
+                const historyTableBody = document.getElementById('history-table-body');
+                historyTableBody.innerHTML = '<tr><td colspan="5" class="text-center text-danger">Gagal memuat riwayat.</td></tr>'; // Ubah colspan
+            });
+    }
+
+    // Fungsi deleteHistoryEntry tidak berubah, Anda masih bisa memanggilnya jika ingin tombol delete di tempat lain
+    function deleteHistoryEntry(index) {
+        fetch('/api/history/delete', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ index_to_delete: index })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Riwayat berhasil dihapus!');
+                fetchHistory();
+            } else {
+                alert('Gagal menghapus riwayat: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error deleting history entry:', error);
+            alert('Terjadi kesalahan saat menghapus riwayat.');
+        });
+    }
+</script>
+
+<style>
+/* Gaya yang Anda berikan dari style.css dan tambahan untuk tabel/tombol */
+.info-card {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    color: var(--kominfo-blue-dark-bg);
+    margin-bottom: 15px;
+}
+
+/* Table styles */
+#history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+#history-table th,
+#history-table td {
+    border: 1px solid var(--border-light);
+    padding: 8px;
+    text-align: left;
+}
+
+#history-table th {
+    background-color: #4a69bd;
+    color: white;
+    border-bottom: 2px solid #dee2e6;
+}
+
+#history-table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+/* Styling untuk tombol di kolom Output (jika masih digunakan di kolom lain) */
+.btn-sm {
+    padding: .25rem .5rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+}
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+.btn-primary:hover, .btn-danger:hover {
+    opacity: 0.9;
+}
+
+/* Gaya tambahan untuk tombol toggle password (dari kode Anda sebelumnya) */
+.password-cell {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.password-toggle-btn {
+    background-color: var(--kominfo-blue-dark-bg);
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    flex-shrink: 0;
+}
+
+.password-toggle-btn:hover {
+    background-color: var(--kominfo-blue-light-bg);
+}
+</style>
